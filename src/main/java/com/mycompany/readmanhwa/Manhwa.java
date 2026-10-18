@@ -2,7 +2,7 @@ package com.mycompany.readmanhwa;
 
 import java.time.Year;
 
-public class Manhwa {
+public abstract class Manhwa {
 
     private String judul = "-";
     private String penerbit = "-";
@@ -140,7 +140,5 @@ public class Manhwa {
         System.out.printf("%-15s: %s%n", "Sinopsis", sinopsis);
     }
 
-    public void caraBaca() {
-        System.out.printf("%-15s: %s%n", "Cara Baca", "Baca manhwa ini melalui aplikasi resmi penerbit.");
-    }
+    public abstract void caraBaca();
 }
