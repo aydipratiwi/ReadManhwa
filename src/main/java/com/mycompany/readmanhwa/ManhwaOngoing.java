@@ -1,6 +1,6 @@
 package com.mycompany.readmanhwa;
 
-public class ManhwaOngoing extends Manhwa {
+public class ManhwaOngoing extends Manhwa implements DapatDinilai {
 
     private String jadwalUpdate = "-";
 
@@ -33,5 +33,12 @@ public class ManhwaOngoing extends Manhwa {
     public void caraBaca() {
         System.out.printf("%-15s: %s%n", "Cara Baca",
                 "Ikuti update chapter terbaru secara rutin (" + jadwalUpdate + ").");
+    }
+
+    @Override
+    public void beriRating(double nilai) {
+        setRating((getRating() + nilai) / 2);
+        System.out.printf("Rating %.1f dicatat untuk \"%s\". Rating rata-rata sekarang: %.1f%n",
+                nilai, getJudul(), getRating());
     }
 }
