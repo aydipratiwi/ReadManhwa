@@ -2,7 +2,7 @@ package com.mycompany.readmanhwa;
 
 import java.time.Year;
 
-public class ManhwaCompleted extends Manhwa {
+public class ManhwaCompleted extends Manhwa implements DapatDinilai, DapatDiunduh {
 
     private int tahunTamat = 0;
 
@@ -35,5 +35,18 @@ public class ManhwaCompleted extends Manhwa {
     public void caraBaca() {
         System.out.printf("%-15s: %s%n", "Cara Baca",
                 "Aman dibaca maraton dari chapter 1 sampai tamat.");
+    }
+
+    @Override
+    public void beriRating(double nilai) {
+        setRating((getRating() + nilai) / 2);
+        System.out.printf("Rating %.1f dicatat untuk \"%s\". Rating rata-rata sekarang: %.1f%n",
+                nilai, getJudul(), getRating());
+    }
+
+    @Override
+    public void unduhChapter() {
+        System.out.printf("Mengunduh seluruh %d chapter \"%s\" untuk dibaca offline.%n",
+                getChapter(), getJudul());
     }
 }
