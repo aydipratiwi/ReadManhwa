@@ -1,0 +1,11 @@
+# Hasil kompilasi Maven
+/target/
+
+# Data yang dibuat otomatis saat aplikasi dijalankan
+/data/*.dat
+/data/*.txt
+
+# File khusus NetBeans/IDE
+/nbproject/private/
+/.idea/
+*.iml

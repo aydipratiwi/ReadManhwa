@@ -1,0 +1,91 @@
+.root-pane {
+    -fx-background-color: #f5f2f8;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 12px;
+}
+.header-area {
+    -fx-background-color: #2d1f3c;
+}
+.header-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+.header-subtitle {
+    -fx-text-fill: #d7cce3;
+    -fx-font-size: 11px;
+}
+.welcome-label {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.main-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #e9e2f0;
+}
+.main-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: white;
+}
+.form-panel {
+    -fx-background-color: white;
+    -fx-border-color: #e4ddea;
+    -fx-border-width: 0 1 0 0;
+}
+.collection-panel, .content-panel {
+    -fx-background-color: #fbfaff;
+}
+.section-title {
+    -fx-text-fill: #332342;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+.muted-text, .small-note {
+    -fx-text-fill: #766c80;
+}
+.small-note {
+    -fx-font-size: 10px;
+}
+.total-label {
+    -fx-text-fill: #62458a;
+    -fx-font-weight: bold;
+}
+.primary-button {
+    -fx-background-color: #6741a5;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 9 14 9 14;
+}
+.primary-button:hover {
+    -fx-background-color: #503080;
+}
+.danger-button {
+    -fx-background-color: #f3e4e8;
+    -fx-text-fill: #9b2947;
+}
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e7deed;
+    -fx-border-radius: 10;
+    -fx-padding: 22;
+}
+.stat-caption {
+    -fx-text-fill: #766c80;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+.stat-number {
+    -fx-text-fill: #49306d;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+.status-bar {
+    -fx-background-color: #eee9f3;
+}
+.text-field, .text-area, .combo-box, .date-picker, .list-view {
+    -fx-background-radius: 6;
+}
+.list-cell {
+    -fx-padding: 10 12 10 12;
+}

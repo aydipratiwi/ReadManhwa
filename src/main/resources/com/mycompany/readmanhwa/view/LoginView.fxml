@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="18"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.readmanhwa.controller.LoginController"
+      onKeyPressed="#handleShortcut"
+      style="-fx-background-color: linear-gradient(to bottom right, #21152f, #49306d);">
+    <padding>
+        <Insets top="34" right="42" bottom="34" left="42"/>
+    </padding>
+
+    <Label text="READMANHWA"
+           style="-fx-font-size: 27px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    <Label text="Your personal manhwa collection"
+           style="-fx-font-size: 13px; -fx-text-fill: #ded3ee;"/>
+
+    <VBox spacing="14" maxWidth="360"
+          style="-fx-background-color: white; -fx-background-radius: 14;">
+        <padding>
+            <Insets top="26" right="28" bottom="26" left="28"/>
+        </padding>
+        <Label text="Masuk ke akun" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #30213f;"/>
+        <GridPane hgap="10" vgap="10">
+            <Label text="Username" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="tfUsername" promptText="Masukkan username"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Password" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="pfPassword" promptText="Masukkan password"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1" onAction="#handleLogin"/>
+        </GridPane>
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button text="Reset" onAction="#handleReset"
+                    style="-fx-background-color: #eee9f4; -fx-text-fill: #49306d;"/>
+            <Button fx:id="btnLogin" text="Masuk" defaultButton="true" onAction="#handleLogin"
+                    style="-fx-background-color: #6741a5; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+        <Label fx:id="lblPesan" text="Gunakan akun demo di bawah untuk mencoba aplikasi."
+               wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #756b80;"/>
+    </VBox>
+    <Label text="Akun demo: admin  |  Password: 2112"
+           style="-fx-font-size: 11px; -fx-text-fill: #ded3ee;"/>
+    <Label text="Tekan ESC untuk membersihkan form."
+           style="-fx-font-size: 10px; -fx-text-fill: #c8bbd8;"/>
+</VBox>

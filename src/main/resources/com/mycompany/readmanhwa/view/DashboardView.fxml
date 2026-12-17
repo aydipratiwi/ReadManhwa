@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.readmanhwa.controller.DashboardController"
+            styleClass="root-pane">
+    <fx:define>
+        <ToggleGroup fx:id="tgStatus"/>
+    </fx:define>
+
+    <top>
+        <VBox spacing="8" styleClass="header-area">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label text="READMANHWA" styleClass="header-title"/>
+                    <Label text="Kelola koleksi dan aktivitas membaca manhwa" styleClass="header-subtitle"/>
+                </VBox>
+                <Label fx:id="lblSapaan" text="Selamat datang!" styleClass="welcome-label"/>
+                <Button text="Logout" onAction="#handleLogout" styleClass="danger-button"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="Koleksi Manhwa">
+                    <BorderPane>
+                        <left>
+                            <VBox spacing="10" prefWidth="360" styleClass="form-panel">
+                                <padding>
+                                    <Insets top="18" right="18" bottom="18" left="18"/>
+                                </padding>
+                                <Label text="Tambah Manhwa" styleClass="section-title"/>
+                                <Label text="Isi informasi manhwa pada formulir berikut." styleClass="muted-text" wrapText="true"/>
+                                <Separator/>
+                                <GridPane hgap="9" vgap="9">
+                                    <Label text="Judul" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfJudul" promptText="Judul manhwa" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Penerbit" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfPenerbit" promptText="Nama penerbit" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Tahun" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfTahun" promptText="Contoh: 2024" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Rating" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfRating" promptText="0 - 10" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Chapter" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfChapter" promptText="Jumlah chapter" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Status" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                    <ComboBox fx:id="cbStatus" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                    <Label text="Detail status" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfDetailStatus" promptText="Jadwal / tahun tamat / alasan" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                                    <Label text="Tanggal" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                    <DatePicker fx:id="dpTanggalDitambahkan" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                                    <Label text="Genre" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                                    <TextField fx:id="tfGenre" promptText="Action, Fantasy" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                                </GridPane>
+                                <CheckBox fx:id="cbFavorit" text="Tambahkan ke favorit"/>
+                                <Label text="Sinopsis"/>
+                                <TextArea fx:id="taSinopsis" promptText="Tulis sinopsis singkat..." prefRowCount="4" wrapText="true"/>
+                                <Button text="Simpan Manhwa" onAction="#handleTambah" maxWidth="Infinity" styleClass="primary-button"/>
+                                <Label text="Untuk Completed, isi detail status dengan tahun tamat. Untuk Ongoing atau Hiatus, isi jadwal atau alasan." wrapText="true" styleClass="small-note"/>
+                            </VBox>
+                        </left>
+                        <center>
+                            <VBox spacing="12" styleClass="collection-panel">
+                                <padding>
+                                    <Insets top="18" right="20" bottom="18" left="20"/>
+                                </padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="Daftar Koleksi" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="lblTotal" text="Total koleksi: 0" styleClass="total-label"/>
+                                </HBox>
+                                <HBox spacing="8">
+                                    <TextField fx:id="tfCari" promptText="Cari judul manhwa..." HBox.hgrow="ALWAYS"
+                                               onKeyReleased="#handleCariKeyReleased" onKeyPressed="#handleCariKeyPressed"/>
+                                    <Button text="Refresh" onAction="#handleRefresh"/>
+                                </HBox>
+                                <HBox spacing="14" alignment="CENTER_LEFT">
+                                    <Label text="Filter:" styleClass="muted-text"/>
+                                    <RadioButton fx:id="rbSemua" text="Semua" toggleGroup="$tgStatus" selected="true" onAction="#handleFilter"/>
+                                    <RadioButton fx:id="rbOngoing" text="Ongoing" toggleGroup="$tgStatus" onAction="#handleFilter"/>
+                                    <RadioButton fx:id="rbCompleted" text="Completed" toggleGroup="$tgStatus" onAction="#handleFilter"/>
+                                    <RadioButton fx:id="rbHiatus" text="Hiatus" toggleGroup="$tgStatus" onAction="#handleFilter"/>
+                                </HBox>
+                                <ListView fx:id="lvManhwa" VBox.vgrow="ALWAYS" onMouseClicked="#handleKlikDaftar"/>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Button text="Detail / Cara Baca" onAction="#handleCaraBaca"/>
+                                    <Button text="Beri Rating" onAction="#handleBeriRating"/>
+                                    <Button text="Unduh Chapter" onAction="#handleUnduh"/>
+                                    <Button text="Hapus" onAction="#handleHapus" styleClass="danger-button"/>
+                                </HBox>
+                                <Label text="Tips: klik dua kali salah satu judul untuk melihat detail manhwa." styleClass="small-note"/>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <Tab text="Riwayat Aktivitas">
+                    <VBox spacing="12" styleClass="content-panel">
+                        <padding>
+                            <Insets top="20" right="22" bottom="20" left="22"/>
+                        </padding>
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <Label text="Log Aktivitas" styleClass="section-title" HBox.hgrow="ALWAYS"/>
+                            <Button text="Muat Ulang Log" onAction="#handleMuatLog"/>
+                        </HBox>
+                        <Label text="Aktivitas disimpan ke file data/log_aktivitas.txt." styleClass="muted-text"/>
+                        <TextArea fx:id="taLog" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </Tab>
+
+                <Tab text="Statistik">
+                    <VBox spacing="18" styleClass="content-panel">
+                        <padding>
+                            <Insets top="28" right="28" bottom="28" left="28"/>
+                        </padding>
+                        <Label text="Ringkasan Koleksi" styleClass="section-title"/>
+                        <HBox spacing="16">
+                            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                <Label text="ONGOING" styleClass="stat-caption"/>
+                                <Label fx:id="lblJumlahOngoing" text="0" styleClass="stat-number"/>
+                            </VBox>
+                            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                <Label text="COMPLETED" styleClass="stat-caption"/>
+                                <Label fx:id="lblJumlahCompleted" text="0" styleClass="stat-number"/>
+                            </VBox>
+                            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                <Label text="HIATUS" styleClass="stat-caption"/>
+                                <Label fx:id="lblJumlahHiatus" text="0" styleClass="stat-number"/>
+                            </VBox>
+                        </HBox>
+                        <Label text="Statistik dihitung dari data manhwa yang tersimpan di repository." styleClass="muted-text"/>
+                        <Button text="Perbarui Statistik" onAction="#handleRefresh" maxWidth="220"/>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="8" right="18" bottom="8" left="18"/>
+            </padding>
+            <Label fx:id="lblStatusAplikasi" text="Siap." styleClass="muted-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>
